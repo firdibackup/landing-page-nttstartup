@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
-import { CountdownGrid } from "@/components/landing/countdown-grid";
 import { siteConfig, eventConfig } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -60,17 +59,12 @@ const structuredData = {
   ],
 };
 
-const infoEventLabel = "Learn More About NTT Startup Challenge 2026";
-const registrationLabel = "Attend The Grand Final Day of NTT Startup Challenge 2026";
+const galleryLabel = "Gallery of 2026";
+const galleryUrl = "https://www.ntt-startupchallenge.com/gallery/2026";
 
 const primaryButtonClass = cn(
   buttonVariants({ size: "lg" }),
   "min-h-14 rounded-[1.4rem] border-0 bg-[var(--ntt-blue)] px-6 py-3 text-center text-[0.92rem] font-extrabold leading-tight tracking-[0.02em] whitespace-normal text-white shadow-[0_22px_50px_rgba(37,111,184,0.28)] hover:bg-[var(--ntt-blue)] sm:px-7",
-);
-
-const lightButtonClass = cn(
-  buttonVariants({ size: "lg" }),
-  "min-h-14 rounded-[1.4rem] border border-white/16 bg-white/10 px-6 py-3 text-center text-[0.92rem] font-extrabold leading-tight tracking-[0.02em] whitespace-normal text-white hover:bg-white/10 sm:px-7",
 );
 
 export default function HomePage() {
@@ -107,7 +101,7 @@ export default function HomePage() {
               preload="auto"
               aria-label="NTT Startup Challenge background video"
             >
-              <source src="/bg-video-2025.webm" type="video/webm" />
+              <source src="/bg-video-2026.webm" type="video/webm" />
               Your browser does not support the video tag.
             </video>
             <div className="absolute inset-0 bg-black/35" />
@@ -126,42 +120,13 @@ export default function HomePage() {
                 </p>
               </div>
 
-              <div className="mt-14 flex w-full max-w-4xl flex-col gap-4 lg:flex-row lg:justify-center">
-                <a
-                  href="https://www.ntt-startupchallenge.com"
-                  className={cn(lightButtonClass, "w-full lg:flex-1")}
-                >
-                  {infoEventLabel}
-                </a>
-                <a
-                  href={eventConfig.registrationUrl}
-                  className={cn(primaryButtonClass, "w-full lg:flex-1")}
-                >
-                  {registrationLabel}
-                </a>
-              </div>
+              <a
+                href={galleryUrl}
+                className={cn(primaryButtonClass, "mt-14 w-full max-w-sm")}
+              >
+                {galleryLabel}
+              </a>
             </div>
-          </div>
-        </section>
-
-        <section
-          id="countdown"
-          className="border-t border-white/5 py-20 sm:py-24"
-        >
-          <div className="mx-auto flex max-w-7xl flex-col gap-10 px-6 lg:gap-12 lg:px-8">
-            <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-              <div className="max-w-3xl">
-                <p className="section-eyebrow">Event Countdown</p>
-                <h2 className="mt-4 text-balance text-4xl font-extrabold uppercase  text-white sm:text-6xl">
-                  COUNTDOWN TO GRAND FINAL DAY
-                </h2>
-              </div>
-              <p className="max-w-sm text-sm leading-7 text-[var(--text-muted)] sm:text-base">
-                Counting down to 11th November 2026
-              </p>
-            </div>
-
-            <CountdownGrid targetDate={eventConfig.startDate} />
           </div>
         </section>
 
