@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
+import { SiteFooter } from "@/components/site-footer";
+import { SiteHeader } from "@/components/site-header";
 import { siteConfig, eventConfig } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -76,22 +77,10 @@ export default function HomePage() {
       />
 
       <main className="page-shell min-h-screen">
-        <section className="overflow-hidden">
-          <header className="border-b border-[color:var(--nav-line)] bg-white/98">
-            <div className="mx-auto flex max-w-7xl items-center justify-center px-4  sm:px-6 lg:px-8">
-              <Link href="/" aria-label="NTT Startup Challenge home">
-                <Image
-                  src="/logo-navbar.webp"
-                  alt="NTT Startup Challenge Logo"
-                  width={48}
-                  height={48}
-                  className="h-30 w-auto"
-                />
-              </Link>
-            </div>
-          </header>
+        <SiteHeader />
 
-          <div className="hero-placeholder relative border-t border-[color:var(--nav-line)]">
+        <section className="overflow-hidden">
+          <div className="hero-placeholder relative">
             <video
               className="absolute inset-0 h-full w-full object-cover"
               autoPlay
@@ -189,15 +178,7 @@ export default function HomePage() {
           </div>
         </section> */}
 
-        <footer className="border-t border-white/5 py-8">
-          <div className="mx-auto flex max-w-7xl flex-col gap-3 px-6 text-sm text-[var(--text-muted)] sm:flex-row sm:items-center sm:justify-between lg:px-8">
-            <p>{siteConfig.copyright}</p>
-            <p>
-              © Copyright Artworks by NTT Startup Challenge 2026. All rights
-              reserved.
-            </p>
-          </div>
-        </footer>
+        <SiteFooter />
       </main>
     </>
   );

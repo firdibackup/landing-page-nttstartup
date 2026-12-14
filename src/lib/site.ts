@@ -9,6 +9,8 @@ export const siteConfig = {
   copyright: "© 2026 NTT Startup Challenge",
 } as const;
 
+export const mainSiteUrl = "https://www.ntt-startupchallenge.com";
+
 export const eventConfig = {
   name: "NTT Startup Challenge",
   description:
